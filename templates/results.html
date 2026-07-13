@@ -9,7 +9,38 @@
   <div class="card"><div class="num">{{ summary.total_issues }}</div><div class="label">Total issues</div></div>
   <div class="card"><div class="num">{{ summary.duplicate_titles }}</div><div class="label">Duplicate titles</div></div>
   <div class="card"><div class="num">{{ summary.duplicate_meta_descriptions }}</div><div class="label">Duplicate meta descriptions</div></div>
+  <div class="card"><div class="num">{{ summary.duplicate_content }}</div><div class="label">Duplicate content groups</div></div>
+  <div class="card"><div class="num">{{ summary.sitemap_broken_urls }}</div><div class="label">Broken sitemap URLs</div></div>
 </div>
+
+<h2 style="font-size:18px;margin-top:28px">Sitemap check</h2>
+{% if sitemap.error %}
+  <p class="issues" style="margin:0">{{ sitemap.error }}</p>
+{% elif sitemap.found %}
+  <p style="margin:4px 0;color:#444">
+    {{ sitemap.sitemap_url }} — {{ sitemap.url_count }} URL(s) checked{% if sitemap.is_index %} (sitemap index, first 5 sub-sitemaps){% endif %}
+  </p>
+  {% if sitemap.broken_urls %}
+    <ul class="issues">
+      {% for item in sitemap.broken_urls %}
+        <li>{{ item.url }} — {{ item.status or 'unreachable' }}{% if item.error %} ({{ item.error }}){% endif %}</li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="ok">All checked sitemap URLs returned OK</p>
+  {% endif %}
+{% else %}
+  <p class="issues" style="margin:0">No sitemap.xml found</p>
+{% endif %}
+
+{% if duplicates.duplicate_content %}
+<h2 style="font-size:18px;margin-top:28px">Duplicate content</h2>
+<ul class="issues">
+  {% for hash, urls in duplicates.duplicate_content.items() %}
+    <li>{{ urls | length }} pages with identical body text: {{ urls | join(', ') }}</li>
+  {% endfor %}
+</ul>
+{% endif %}
 
 <table>
   <thead>

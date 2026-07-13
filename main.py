@@ -21,7 +21,7 @@ async def run_audit(request: Request, url: str = Form(...), max_pages: int = For
     if not url.startswith("http"):
         url = "https://" + url
 
-    crawler = Crawler(start_url=url, max_pages=max_pages)
+    crawler = Crawler(start_url=url, max_pages=max_pages, delay=0.1)
     pages, sitemap = await asyncio.gather(crawler.crawl(), crawler.check_sitemap())
 
     for page in pages:
