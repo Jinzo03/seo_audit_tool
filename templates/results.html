@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Audit results</h1>
+<p class="subtitle">{{ start_url }}</p>
+
+<div class="summary">
+  <div class="card"><div class="num">{{ summary.pages_crawled }}</div><div class="label">Pages crawled</div></div>
+  <div class="card"><div class="num">{{ summary.pages_with_issues }}</div><div class="label">Pages with issues</div></div>
+  <div class="card"><div class="num">{{ summary.total_issues }}</div><div class="label">Total issues</div></div>
+  <div class="card"><div class="num">{{ summary.duplicate_titles }}</div><div class="label">Duplicate titles</div></div>
+  <div class="card"><div class="num">{{ summary.duplicate_meta_descriptions }}</div><div class="label">Duplicate meta descriptions</div></div>
+</div>
+
+<table>
+  <thead>
+    <tr>
+      <th>URL</th>
+      <th>Status</th>
+      <th>Title</th>
+      <th>Words</th>
+      <th>Time (ms)</th>
+      <th>Issues</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for page in pages %}
+    <tr>
+      <td><a href="{{ page.url }}" target="_blank" rel="noopener">{{ page.url }}</a></td>
+      <td class="{{ 'status-ok' if page.status_code and page.status_code < 400 else 'status-bad' }}">
+        {{ page.status_code or 'error' }}
+      </td>
+      <td>{{ page.title or '—' }}</td>
+      <td>{{ page.word_count if page.word_count is defined else '—' }}</td>
+      <td>{{ page.response_time_ms }}</td>
+      <td>
+        {% if page.issues %}
+          <ul class="issues">
+            {% for issue in page.issues %}<li>{{ issue }}</li>{% endfor %}
+          </ul>
+        {% else %}
+          <span class="ok">No issues found</span>
+        {% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<p style="margin-top:20px"><a href="/">&larr; Run another audit</a></p>
+{% endblock %}

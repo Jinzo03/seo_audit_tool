@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Simple SEO Audit Tool{% endblock %}</title>
+<style>
+  body { font-family: -apple-system, "Segoe UI", Roboto, sans-serif; max-width: 1000px; margin: 40px auto; padding: 0 20px; color: #1a1a1a; background: #fafafa; }
+  h1 { font-size: 24px; margin-bottom: 8px; }
+  p.subtitle { color: #666; margin-top: 0; word-break: break-all; }
+  form { background: #ffffff; border: 1px solid #ddd; border-radius: 8px; padding: 20px; margin-top: 20px; }
+  label { display: block; margin-bottom: 6px; font-weight: 600; font-size: 14px; }
+  input[type=text], input[type=number] { width: 100%; padding: 8px; margin-bottom: 16px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; font-size: 14px; }
+  button { background: #1d4ed8; color: #fff; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer; font-size: 14px; }
+  button:hover { background: #1e40af; }
+  table { width: 100%; border-collapse: collapse; margin-top: 20px; font-size: 13px; background: #fff; }
+  th, td { border: 1px solid #ddd; padding: 8px; text-align: left; vertical-align: top; }
+  th { background: #f1f1f1; }
+  .summary { display: flex; gap: 16px; margin-top: 20px; flex-wrap: wrap; }
+  .card { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 16px 20px; flex: 1; min-width: 140px; }
+  .card .num { font-size: 28px; font-weight: 700; }
+  .card .label { color: #666; font-size: 13px; }
+  ul.issues { margin: 0; padding-left: 18px; color: #b91c1c; }
+  .ok { color: #15803d; font-size: 12px; }
+  .status-ok { color: #15803d; font-weight: 600; }
+  .status-bad { color: #b91c1c; font-weight: 600; }
+  a { color: #1d4ed8; }
+</style>
+</head>
+<body>
+{% block content %}{% endblock %}
+</body>
+</html>

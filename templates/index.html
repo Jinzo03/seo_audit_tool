@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Simple SEO audit tool</h1>
+<p class="subtitle">Crawl a site and check for common technical SEO issues.</p>
+<form action="/audit" method="post">
+  <label for="url">Website URL</label>
+  <input type="text" id="url" name="url" placeholder="https://example.com" required>
+  <label for="max_pages">Max pages to crawl</label>
+  <input type="number" id="max_pages" name="max_pages" value="20" min="1" max="200">
+  <button type="submit">Run audit</button>
+</form>
+{% endblock %}
